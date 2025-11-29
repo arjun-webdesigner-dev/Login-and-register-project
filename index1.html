@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Facebook Style Login/Register</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e9ebee;
+      display: flex;
+      justify-content: center;
+      padding-top: 40px;
+    }
+
+    .container {
+      width: 380px;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px #ccc;
+      text-align: center;
+    }
+
+    h1 {
+      color: #1877f2;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-btn {
+      background: #1877f2;
+      color: white;
+    }
+
+    .register-btn {
+      background: #42b72a;
+      color: white;
+    }
+
+    form {
+      margin-top: 20px;
+      display: none;
+      text-align: left;
+    }
+
+    form.active {
+      display: block;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+      font-size: 15px;
+      padding-right:10px; /* চোখ আইকনের জায়গা */
+    }
+
+    .eye-icon {
+      position: absolute;
+      right: 10px;
+      top: 22px;
+      cursor: pointer;
+      font-size: 18px;
+      color: #555;
+      user-select: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #1877f2;
+      color: white;
+      border: none;
+      margin-top: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .forgot-link {
+      display: block;
+      margin-top: -8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      color: #1877f2;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <script>
+    function showForm(formName) {
+      document.getElementById("loginForm").classList.remove("active");
+      document.getElementById("registerForm").classList.remove("active");
+
+      document.getElementById(formName).classList.add("active");
+    }
+
+    function togglePassword(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+
+      if (input.type === "password") {
+        input.type = "text";
+        icon.textContent = "👁️";
+      } else {
+        input.type = "password";
+        icon.textContent = "👁️‍🗨️";
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>My App</h1>
+
+    <!-- Buttons -->
+    <button class="btn login-btn" onclick="showForm('loginForm')">Log In</button>
+    <button class="btn register-btn" onclick="showForm('registerForm')">Create Account</button>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="active">
+      <h3>Log In</h3>
+
+      <input type="email" placeholder="Email" required />
+
+      <div class="input-group">
+        <input id="loginPass" type="password" placeholder="Password" minlength="6" required />
+        <span id="eyeLogin" class="eye-icon" onclick="togglePassword('loginPass','eyeLogin')">👁️‍🗨️</span>
+      </div>
+
+      <a href="#" class="forgot-link">Forgot password?</a>
+
+      <button class="submit-btn">Log In</button>
+    </form>
+
+    <!-- Register Form -->
+    
+    <form id="registerForm">
+      <h3>Create Account</h3>
+
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email" required />
+
+      <div class="input-group">
+        <input id="regPass" type="password" placeholder="Password" minlength="6" required />
+        <span id="eyeReg" class="eye-icon" onclick="togglePassword('regPass','eyeReg')">👁️‍🗨️</span>
+      </div>
+
+      <input type="tel" placeholder="Phone Number" pattern="[0-9]{11}" required />
+
+      <button class="submit-btn">Sign Up</button>
+    </form>
+  </div>
+
+</body>
+
+</html>
